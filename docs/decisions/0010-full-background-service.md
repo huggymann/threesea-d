@@ -12,9 +12,9 @@ exact `Exec` line (an extra argument such as `--background` is refused: "Command
 match templates"), and every launch already goes through D-Bus activation (ADR 0004).
 
 ## Decision
-- A systemd **user** service, `harbour-threesea.service`, wanted by `post-user-session.target`,
+- A systemd **user** service, `harbour-threesea-d.service`, wanted by `post-user-session.target`,
   enabled for all users by the package (a symlink in `post-user-session.target.wants`). It only
-  calls `org.threesea.harbourthreesea.background()` over D-Bus (oneshot). D-Bus activation then
+  calls `org.threesea.harbourthreesead.background()` over D-Bus (oneshot). D-Bus activation then
   starts the app exactly like the launcher does, in the same Sailjail sandbox.
 - The app no longer shows its window when it starts; the D-Bus call that started it decides
   (`activate`/`openChat`/links/sharing show it, `reply`/`markRead`/`background` don't). Started

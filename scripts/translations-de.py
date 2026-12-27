@@ -3006,8 +3006,8 @@ DE = {
         ("Adds this Threema ID to your contacts with the key from Threema's directory. To verify it, scan the QR code in the other person's app.",
          "Fügt diese Threema-ID mit dem Schlüssel aus dem Threema-Verzeichnis zu deinen Kontakten hinzu. Um sie zu überprüfen, scanne den QR-Code in der App der anderen Person."),
     "threesea-la-app-lock-about":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
-         "Mit einer Sperre kannst du Chats auch privat machen: Sie verschwinden aus der Chatliste und werden über deren unteres Menü geöffnet. Wenn du die PIN oder Passphrase der App-Sperre vergisst, kommst du nur wieder hinein, indem du den Datenordner von Threesea, .local/share/org.threesea/harbour-threesea, mit den Chats und Medien darin löschst, das Telefon neu startest und aus einem Backup wiederherstellst. Eine Passphrase für die gespeicherten Daten bleibt gesetzt: Threesea fragt zuerst nach ihr."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
+         "Mit einer Sperre kannst du Chats auch privat machen: Sie verschwinden aus der Chatliste und werden über deren unteres Menü geöffnet. Wenn du die PIN oder Passphrase der App-Sperre vergisst, kommst du nur wieder hinein, indem du den Datenordner von Threesea, .local/share/org.threesea/harbour-threesea-d, mit den Chats und Medien darin löschst, das Telefon neu startest und aus einem Backup wiederherstellst. Eine Passphrase für die gespeicherten Daten bleibt gesetzt: Threesea fragt zuerst nach ihr."),
     "threesea-la-call-interrupted":
         ("Connection interrupted…",
          "Verbindung unterbrochen …"),
@@ -3992,7 +3992,7 @@ def fill(path, table, plurals_only=False):
 
 
 missing, stale = fill("translations/harbour-threesea-de.ts", DE)
-_, stale_en = fill("translations/harbour-threesea.ts", EN_PLURALS, plurals_only=True)
+_, stale_en = fill("translations/harbour-threesea-d.ts", EN_PLURALS, plurals_only=True)
 for key in stale + stale_en:
     print(f"English changed, translate again: {key}", file=sys.stderr)
 # New texts are translated at the very end (user decision 2026-10-22): until then they only warn,

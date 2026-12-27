@@ -1,4 +1,4 @@
-# CLAUDE.md — harbour-threesea (unofficial Sailfish OS client, works with Threema Libre licenses)
+# CLAUDE.md — harbour-threesea-d (unofficial Sailfish OS client, a linked device of a Threema ID)
 
 This file is the standing brief for Claude Code working in this repository. Read it fully before
 doing anything. It describes the goal, the chosen stack, the constraints, the phased plan and the
@@ -8,6 +8,25 @@ security rules.
 
 ---
 
+## 0. What threesea-d is (read first; ADR 0042)
+
+**threesea-d ("Threesea D") is a linked device, not a main app.** It joins the device group of a
+Threema ID whose licensed main app runs elsewhere (Threema for Android or iOS, or
+harbour-threesea), runs beside it and does what Threema for Desktop does. It was started on
+2026-12-27 as a one-time copy of [harbour-threesea](https://github.com/huggymann/harbour-threesea)
+0.5.4 (history kept) and is developed separately from then on: a fix in the shared code is
+carried over by hand.
+
+- It only works as a linked device of a licensed main app (user decision 2026-12-27): no license
+  key, no ID creation, no restore. Setup is linking only (the Device Join Protocol as the new
+  device). Everything that is the main app's alone is not offered (ADR 0042). Where the rest of
+  this file speaks of the existing device, the license or onboarding, read it with this in mind.
+- Package `harbour-threesea-d`, D-Bus `org.threesea.harbour-threesea-d`, Secrets collection
+  `harbourthreesead`, its own data folder: it runs beside harbour-threesea on one phone.
+- Licensing: Threema's own apps don't put one ID on two mobile devices, and its Shop licence is
+  for "a single device only"; Threema for Desktop needs no licence of its own. threesea-d follows
+  Desktop's model by the user's decision; ADR 0042 has the quotes. Keep its limits exact.
+
 ## 1. Goal
 
 An unofficial native client for Sailfish OS that works with **Threema Libre** licenses: it uses
@@ -15,7 +34,7 @@ licenses bought in the Threema Shop, uses no Google services, runs in the backgr
 home among Jolla's apps. No custom or flashy UI elements; when Silica or a Jolla app has a pattern, use it
 (see `docs/ui-guidelines.md`). Long-term every Threema feature is in scope.
 
-The app is called **harbour-threesea** ("Threesea" in the launcher) — we do not use Threema's
+The app is called **harbour-threesea-d** ("Threesea" in the launcher) — we do not use Threema's
 name or logo as our own, and we state that we are unofficial.
 
 Build a **native** Sailfish OS client that is compatible with Threema:
@@ -60,7 +79,7 @@ over Rust here.
 ## 3. Repository layout (create and keep to this)
 
 ```
-harbour-threesea/
+harbour-threesea-d/
   CLAUDE.md                 this file
   README.md                 user-facing: what works, how to build, how to install
   LICENSE                   AGPL-3.0
@@ -112,7 +131,7 @@ harbour-threesea/
                             QML warning fails), lockstate (the window's QML on
                             real Silica, no window system)
   rpm/
-    harbour-threesea.spec   %bcond_with full selects the Full flavour (ADR 0010, 0014),
+    harbour-threesea-d.spec   %bcond_with full selects the Full flavour (ADR 0010, 0014),
                             %bcond_with store a store's build without the GitHub update check
                             (STORE=1), %bcond_with demo the emulator's demo data
   systemd/                  Full only: user service starting the app at login
@@ -129,8 +148,8 @@ harbour-threesea/
                             flavours for all architectures), weekly cargo audit, Dependabot for
                             the actions, releases from the `release` branch (docs/release.md),
                             issue templates
-  harbour-threesea.desktop
-  harbour-threesea.pro
+  harbour-threesea-d.desktop
+  harbour-threesea-d.pro
   Cargo.toml                Rust workspace (excludes third_party), rust-toolchain.toml
   README.md, CHANGELOG.md, SECURITY.md
 ```
@@ -337,6 +356,29 @@ Rules:
 Work phase by phase. Each phase ends with: it builds in the SDK, tests pass, `README.md` and
 `docs/` updated, a short status note in `docs/STATUS.md`. Do not start the next phase while the
 current one has known-broken core functionality.
+
+### Phase D — the linked device (threesea-d, from 2026-12-27; ADR 0042)
+
+The phases below are harbour-threesea's and done; threesea-d's own plan is this one.
+
+- D0 *(in progress)*: the repository: copy, the names of its own (package, D-Bus, Secrets,
+  notification category, data folder), it builds and passes the checks, CI on GitHub.
+- D1: join as the new device in the core: rendezvous as RID (the `request to join` QR code),
+  the rendezvous path hash shown, `Begin`, the blobs, `EssentialData` into the store (the
+  reverse of `join.rs`), registration with the mediator (own device ids, `DeviceInfo` platform
+  `UNSPECIFIED`, label "Threesea D (Sailfish OS)"), `Registered`. Tested against our own
+  existing-device code in one process.
+- D2: setup is linking only (the QR code, the emojis, progress); off: license check, ID
+  creation, restore, Threema Safe, ID export, revocation password, linking the own e-mail or
+  phone number, linking further devices, Threema Web, PFS settings, data backup; "Delete ID and
+  data" becomes "Remove this device".
+- D3: being dropped from the group (by the main app or the mediator) wipes the data and returns
+  to linking; device slot expiry as the mediator says.
+- D4: live tests with Threema for Android and with harbour-threesea as the existing device.
+- D5: calls on a linked device: research first (Threema for Desktop has group calls).
+- D6: first release 0.1.0.
+
+### harbour-threesea's phases (done before the copy)
 
 Status 2026-12-05: Phases 0–4.5 done (phone tests collected for the end), Phase 5 in progress:
 0.5.0 is prepared (2026-12-05: the fixes of the audit of 2026-11-20, voice messages as AAC
@@ -566,7 +608,7 @@ section under "Known"; details in `docs/STATUS.md`.
   touches only the files you meant to change. No pull requests to Threema (user decision).
 - **Git workflow:** work happens on `main`; a release is a version bump plus a CHANGELOG
   section merged into `release` by pull request, which CI builds and publishes
-  (docs/release.md). This is huggymann's fork of penttimus/harbour-threesea: commits are authored
+  (docs/release.md). This is huggymann's threesea-d, copied from huggymann/harbour-threesea (itself a fork of penttimus/harbour-threesea): commits are authored
   as `huggymann <61777949+huggymann@users.noreply.github.com>` (set in the repository's git
   config), never under someone else's name. `scripts/check.sh` before pushing; the pre-commit hook
   runs its quick part.
@@ -614,8 +656,8 @@ Facts:
   open (BSD). Whisperfish (AGPL, Rust) is the closest reference app.
 - Phase 0 RPMs pass `mb2 check` (Harbour validator) on all three architectures; CI runs Jolla's
   validator on the Lite RPMs on every push (`scripts/validate-rpm.sh`).
-- Released: 0.1.0 (2026-10-27), 0.2.0 (2026-11-03), 0.3.0 (2026-11-08), 0.3.1 (2026-11-11),
-  0.4.0 (2026-11-19) and 0.5.0 (2026-12-05), on GitHub.
+- harbour-threesea released 0.1.0 (2026-10-27) to 0.5.4 (2026-12-25) on GitHub; threesea-d
+  started from 0.5.4 and has no release yet (its versions start at 0.1.0).
 - Our only hosts outside Threema's are GitHub for the opt-in update check and self-hosted
   Threema Web servers the user allows (§7.6); places come from Threema's `poi.threema.ch`
   (ADR 0030), the map from `map.threema.ch`, drawn by a bundled MapLibre held to that origin
@@ -629,7 +671,7 @@ Open questions:
   releases come from GitHub Actions (ADR 0014).
 - OrganizationName for Sailjail (`org.threesea`, needs the user's decision before the first store
   release): keep it, or change it? Sailjail derives the data folder
-  (`~/.local/share/org.threesea/harbour-threesea`) and the Secrets access from it, so a change
+  (`~/.local/share/org.threesea/harbour-threesea-d`) and the Secrets access from it, so a change
   would leave every installed copy without its ID, chats and database key unless the update
   first moves the data folder and the key in Secrets over (and the D-Bus names, the systemd unit
   and the notifications' actions change with it). Nothing changes until it is decided

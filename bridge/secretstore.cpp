@@ -19,7 +19,7 @@ using namespace Sailfish::Secrets;
 
 namespace {
 
-const QString CollectionName = QStringLiteral("harbourthreesea");
+const QString CollectionName = QStringLiteral("harbourthreesead");
 const QString SecretName = QStringLiteral("databasekey");
 // Secrets can't overwrite a secret: replacing goes through this copy (see SecretStore::store).
 const QString StagingName = QStringLiteral("databasekey-new");

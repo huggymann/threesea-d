@@ -953,9 +953,9 @@ ApplicationWindow {
         var action = {
             "name": name,
             "displayName": displayName,
-            "service": "org.threesea.harbour-threesea",
+            "service": "org.threesea.harbour-threesea-d",
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": "org.threesea.harbourthreesead",
             "method": method,
             "arguments": token ? [identity, token] : identity ? [identity] : []
         }
@@ -990,7 +990,7 @@ ApplicationWindow {
                 chatNotification.destroy()
             }
             appName: "Threesea"
-            appIcon: "harbour-threesea"
+            appIcon: "harbour-threesea-d"
             // Lipstick delivers actions via D-Bus only (bridge/dbusinterface.cpp).
             remoteActions: [
                 window.dbusAction("default", "", "openChat", identity),
@@ -1022,7 +1022,7 @@ ApplicationWindow {
                 plain.destroy()
             }
             appName: "Threesea"
-            appIcon: "harbour-threesea"
+            appIcon: "harbour-threesea-d"
             remoteActions: [window.dbusAction("default", "", method || (chat ? "openChat" : "activate"), chat || argument)]
         }
     }
@@ -1049,7 +1049,7 @@ ApplicationWindow {
     Notification {
         id: deviceCookieNotification
         appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appIcon: "harbour-threesea-d"
         //% "Threema ID used on another device"
         summary: qsTrId("threesea-la-device-cookie-title")
         //% "Threema's server noticed a connection from another device with your Threema ID. If you recently used your ID on another phone, you can ignore this. An ID works on one phone at a time: new messages go only to the phone that connected last. If you didn't, your private key may be compromised: protect this phone and its data, and create a new ID."
@@ -1059,9 +1059,9 @@ ApplicationWindow {
         remoteActions: [{
             "name": "default",
             "displayName": "",
-            "service": "org.threesea.harbour-threesea",
+            "service": "org.threesea.harbour-threesea-d",
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": "org.threesea.harbourthreesead",
             "method": "activate",
             "arguments": []
         }]
@@ -1073,7 +1073,7 @@ ApplicationWindow {
     Notification {
         id: storageNotification
         appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appIcon: "harbour-threesea-d"
         //% "Saving messages failed"
         summary: qsTrId("threesea-la-storage-problem-title")
         //% "Threesea can't write to its data, so new messages wait on the server, for a limited time. Check that this device has free storage. The log in Settings, Advanced has the error code."
@@ -1083,9 +1083,9 @@ ApplicationWindow {
         remoteActions: [{
             "name": "default",
             "displayName": "",
-            "service": "org.threesea.harbour-threesea",
+            "service": "org.threesea.harbour-threesea-d",
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": "org.threesea.harbourthreesead",
             "method": "activate",
             "arguments": []
         }]
@@ -1096,13 +1096,13 @@ ApplicationWindow {
     Notification {
         id: updateNotification
         appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appIcon: "harbour-threesea-d"
         remoteActions: [{
             "name": "default",
             "displayName": "",
-            "service": "org.threesea.harbour-threesea",
+            "service": "org.threesea.harbour-threesea-d",
             "path": "/",
-            "iface": "org.threesea.harbourthreesea",
+            "iface": "org.threesea.harbourthreesead",
             "method": "showUpdate",
             "arguments": []
         }]
@@ -1118,7 +1118,7 @@ ApplicationWindow {
         property int count: 0
         property bool quitting: false
         appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appIcon: "harbour-threesea-d"
         urgency: Notification.Low
         resident: true
         expireTimeout: 0
@@ -1177,7 +1177,7 @@ ApplicationWindow {
     Notification {
         id: webCertificateNotification
         appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appIcon: "harbour-threesea-d"
         //% "Threema Web server has a new certificate"
         summary: qsTrId("threesea-la-web-certificate-notification")
         //% "Tap to decide whether to trust it."
@@ -1226,7 +1226,7 @@ ApplicationWindow {
     Notification {
         id: previewNotification
         appName: "Threesea"
-        appIcon: "harbour-threesea"
+        appIcon: "harbour-threesea-d"
         category: "x-nemo.messaging.im.preview"
     }
     // The vibration-only notification has nothing to show, but until closed it stays active:
@@ -1473,8 +1473,8 @@ ApplicationWindow {
     Notification {
         id: callNotification
         appName: "Threesea"
-        appIcon: "harbour-threesea"
-        category: "x-threesea.call"
+        appIcon: "harbour-threesea-d"
+        category: "x-threesea-d.call"
         expireTimeout: 70000
     }
 
@@ -1693,7 +1693,7 @@ ApplicationWindow {
                 reactionNotification.destroy()
             }
             appName: "Threesea"
-            appIcon: "harbour-threesea"
+            appIcon: "harbour-threesea-d"
         }
     }
 

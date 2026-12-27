@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# Finnish texts for translations/harbour-threesea-fi.ts, in the same form as translations-de.py:
+# Finnish texts for translations/harbour-threesea-d-fi.ts, in the same form as translations-de.py:
 # each entry holds the English it was translated from, then the Finnish. A text whose English
 # changed stays unfinished and is listed. Run as the last step, like the German and French.
 # Style: Sailfish OS Finnish (sinuttelu, imperatiivi), Threema-tunnus, keskustelu, yhdistetty laite,
@@ -3003,8 +3003,8 @@ FI = {
         ("Adds this Threema ID to your contacts with the key from Threema's directory. To verify it, scan the QR code in the other person's app.",
          "Lisää tämän Threema-tunnuksen yhteystietoihisi Threeman hakemiston avaimella. Vahvista se skannaamalla QR-koodi toisen henkilön sovelluksesta."),
     "threesea-la-app-lock-about":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
-         "Lukon avulla voit myös tehdä keskusteluista yksityisiä: ne piilotetaan keskusteluluettelosta ja avataan sen alavalikosta. Jos unohdat sovelluslukon PIN-koodin tai tunnuslauseen, ainoa keino päästä takaisin sisään on poistaa Threesean tietokansio .local/share/org.threesea/harbour-threesea siinä olevine keskusteluineen ja mediatiedostoineen, käynnistää puhelin uudelleen ja palauttaa tiedot varmuuskopiosta. Tallennettujen tietojen tunnuslause pysyy asetettuna: Threesea kysyy sitä ensin."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
+         "Lukon avulla voit myös tehdä keskusteluista yksityisiä: ne piilotetaan keskusteluluettelosta ja avataan sen alavalikosta. Jos unohdat sovelluslukon PIN-koodin tai tunnuslauseen, ainoa keino päästä takaisin sisään on poistaa Threesean tietokansio .local/share/org.threesea/harbour-threesea-d siinä olevine keskusteluineen ja mediatiedostoineen, käynnistää puhelin uudelleen ja palauttaa tiedot varmuuskopiosta. Tallennettujen tietojen tunnuslause pysyy asetettuna: Threesea kysyy sitä ensin."),
     "threesea-la-call-interrupted":
         ("Connection interrupted…",
          "Yhteys katkesi…"),
@@ -3870,10 +3870,10 @@ def fill(path, table, plurals_only=False):
     return missing, stale
 
 
-PATH = "translations/harbour-threesea-fi.ts"
+PATH = "translations/harbour-threesea-d-fi.ts"
 if not os.path.exists(PATH):
     # First run: start from the base file (lupdate keeps it up to date after that).
-    base = ET.parse("translations/harbour-threesea.ts")
+    base = ET.parse("translations/harbour-threesea-d.ts")
     base.getroot().set("language", "fi")
     base.write(PATH, encoding="utf-8")
 missing, stale = fill(PATH, FI)

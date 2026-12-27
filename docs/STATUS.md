@@ -1264,8 +1264,8 @@ Written down in `docs/release.md`.
 ## French (2026-10-30)
 
 All 792 texts are translated, plurals included: `scripts/translations-fr.py` beside the German
-one, `translations/harbour-threesea-fr.ts` in the `.pro` and in
-`scripts/update-translations.sh`, and the built `harbour-threesea-fr.qm` is in the package
+one, `translations/harbour-threesea-d-fr.ts` in the `.pro` and in
+`scripts/update-translations.sh`, and the built `harbour-threesea-d-fr.qm` is in the package
 (checked in the RPM's file list). Style: vouvoiement, French typography (a non-breaking space
 before `: ; ! ? »` and after «, put in by `fill`), Threema's own terms (ID Threema, Threema Safe,
 accusés de lecture, sondage, transférer, débloquer); "discussion" for a chat, as Threema's
@@ -1453,7 +1453,7 @@ chat. Now:
 (`Amber.Mpris`, Harbour-allowed, `amber-qml-plugin-mpris` required by the RPM), only while something
 is loaded. Sailjail's `Audio` permission allows the name (`org.mpris.MediaPlayer2.*`), and our
 `Microphone` includes `Audio`, so the `.desktop` needed no change. The service registers as
-`org.mpris.MediaPlayer2.harbour-threesea.instance<n>`. The artist line is the chat's name, under the
+`org.mpris.MediaPlayer2.harbour-threesea-d.instance<n>`. The artist line is the chat's name, under the
 same rule as the cover ("Hide content on the cover", the app lock; never for a private chat).
 
 What Sailfish does with it: `lipstick-jolla-home-qt5/lockscreen/LockItem.qml` is the only user of

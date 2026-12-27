@@ -20,7 +20,7 @@ development also rustup. No Sailfish SDK installer needed.
 
 ```sh
 git clone --recurse-submodules --shallow-submodules <repo>
-cd harbour-threesea
+cd harbour-threesea-d
 ```
 
 ## Host development (Rust core only)
@@ -93,7 +93,7 @@ checks every object against the pinned commits), applies rinigus' Sailfish patch
 builds them with the SDK's cmake and gcc in the target, and keeps the result in `target/maplibre/<sfos>-<arch>/` (`core/` the library, `qml/` the
 module, each with a stamp of its pins and options). The library takes about seven minutes per
 architecture on four cores; the result is reused until a pin or an option changes. The RPM
-carries both privately under `/usr/share/harbour-threesea/lib` like Pure Maps' Jolla Store build;
+carries both privately under `/usr/share/harbour-threesea-d/lib` like Pure Maps' Jolla Store build;
 the module finds the library through its RUNPATH (`$ORIGIN/../..`). After changing the pins, run
 `scripts/maplibre/notices.sh` (rewrites `scripts/maplibre/NOTICES.txt`) and
 `scripts/make-notices.py`. `scripts/test-mapview.sh` draws an offline style on a Silica page in
@@ -112,14 +112,14 @@ core links and their licence texts. After a change to `Cargo.lock`, run
 
 ## Install on a device
 
-Enable developer mode, then `scp RPMS/full/harbour-threesea-*.aarch64-full.rpm defaultuser@<phone>:`
-and `devel-su pkcon install-local harbour-threesea-*-full.rpm` (or `rpm -U`).
+Enable developer mode, then `scp RPMS/full/harbour-threesea-d-*.aarch64-full.rpm defaultuser@<phone>:`
+and `devel-su pkcon install-local harbour-threesea-d-*-full.rpm` (or `rpm -U`).
 
 ## Hardening
 
 Full RELRO for the binary (`-Wl,-z,relro,-z,now`), and `-fstack-protector-strong
 -D_FORTIFY_SOURCE=2` for all C and C++ we compile: the bridge and the AEC wrapper
-(`harbour-threesea.pro`), webrtc-audio-processing (`rpm/harbour-threesea.spec`) and the bundled
+(`harbour-threesea-d.pro`), webrtc-audio-processing (`rpm/harbour-threesea-d.spec`) and the bundled
 SQLCipher and LAME (`scripts/build-core.sh`: `CFLAGS_<target>` reaches every C file the `cc` crate
 compiles). Check a build with `readelf -d` on the binary (`BIND_NOW`, flag
 `NOW`) and `readelf -l` (`GNU_RELRO`), `nm -D` for `__stack_chk_fail` and `__*_chk`, and `-O2` in

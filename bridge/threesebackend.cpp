@@ -222,7 +222,7 @@ void ThreeseBackend::tellWhatIsLost()
     QVariantMap hints;
     hints.insert(QStringLiteral("x-nemo-preview-summary"), summary);
     hints.insert(QStringLiteral("x-nemo-preview-body"), body);
-    notify << QStringLiteral("Threesea") << 0u << QStringLiteral("harbour-threesea") << summary << body
+    notify << QStringLiteral("Threesea") << 0u << QStringLiteral("harbour-threesea-d") << summary << body
            << QStringList() << hints << -1;
     QDBusConnection::sessionBus().call(notify, QDBus::Block, 1000);
 }

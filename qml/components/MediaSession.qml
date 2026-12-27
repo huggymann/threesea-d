@@ -12,9 +12,9 @@ Loader {
     active: isVideo || voicePlayer.active
     sourceComponent: MprisPlayer {
         id: mpris
-        serviceName: "harbour-threesea"
+        serviceName: "harbour-threesea-d"
         identity: "Threesea"
-        desktopEntry: "harbour-threesea"
+        desktopEntry: "harbour-threesea-d"
         canControl: true
         canPlay: true
         canPause: true

@@ -283,7 +283,7 @@ def check_texts(errors):
         if not commented:
             errors.append("no //% comment for " + text_id)
     for path in sorted((ROOT / "translations").glob("*.ts")):
-        base = path.name == "harbour-threesea.ts"
+        base = path.name == "harbour-threesea-d.ts"
         for message in ET.parse(path).iter("message"):
             translation = message.find("translation")
             if message.get("numerus") == "yes":

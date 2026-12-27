@@ -78,7 +78,7 @@ void forwardMessageToLog(QtMsgType type, const QMessageLogContext &context, cons
     }
 }
 
-// SIGTERM (a package update stops the running instance, rpm/harbour-threesea.spec) quits
+// SIGTERM (a package update stops the running instance, rpm/harbour-threesea-d.spec) quits
 // through the event loop, so the core thread stops and the store closes like on a normal
 // quit. The handler only writes to a socket (async-signal-safe); Qt reads it.
 int termSocket[2] = {-1, -1};
@@ -177,7 +177,7 @@ int main(int argc, char *argv[])
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
     previousMessageHandler = qInstallMessageHandler(forwardMessageToLog);
     app->setOrganizationName(QStringLiteral("org.threesea"));
-    app->setApplicationName(QStringLiteral("harbour-threesea"));
+    app->setApplicationName(QStringLiteral("harbour-threesea-d"));
     app->setApplicationVersion(QStringLiteral(APP_VERSION));
     // Sailjail only lets us write in ~/.config/<org>/<app>/, but QSettings() files go to
     // ~/.config/<org>/<app>.conf: device-local settings (background running, notifications)

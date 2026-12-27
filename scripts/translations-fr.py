@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# French texts for translations/harbour-threesea-fr.ts. Fills in what this table knows, keeps
+# French texts for translations/harbour-threesea-d-fr.ts. Fills in what this table knows, keeps
 # everything else as it is, so lupdate's new entries can be added here. Run after
 # scripts/update-translations.sh, as the last step (it writes the file in the repository's
 # layout). Style: Sailfish OS French (vouvoiement, typographie française: fill() puts a
@@ -3009,8 +3009,8 @@ FR = {
         ("Adds this Threema ID to your contacts with the key from Threema's directory. To verify it, scan the QR code in the other person's app.",
          "Ajoute cet ID Threema à vos contacts avec la clé de l’annuaire de Threema. Pour le vérifier, scannez le code QR dans l’application de l’autre personne."),
     "threesea-la-app-lock-about":
-        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
-         "Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesea, .local/share/org.threesea/harbour-threesea, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et de restaurer depuis une sauvegarde. Une phrase secrète pour les données enregistrées reste définie : Threesea la demande d’abord."),
+        ("With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first.",
+         "Avec un verrouillage, vous pouvez aussi rendre des discussions privées : elles sont masquées dans la liste des discussions et s’ouvrent depuis son menu du bas. Si vous oubliez le code PIN ou la phrase secrète du verrouillage, le seul moyen de revenir est de supprimer le dossier de données de Threesea, .local/share/org.threesea/harbour-threesea-d, avec les discussions et les médias qu’il contient, de redémarrer le téléphone et de restaurer depuis une sauvegarde. Une phrase secrète pour les données enregistrées reste définie : Threesea la demande d’abord."),
     "threesea-la-call-interrupted":
         ("Connection interrupted…",
          "Connexion interrompue…"),
@@ -3879,7 +3879,7 @@ def fill(path, table):
     return missing, stale
 
 
-missing, stale = fill("translations/harbour-threesea-fr.ts", FR)
+missing, stale = fill("translations/harbour-threesea-d-fr.ts", FR)
 for key in stale:
     print(f"English changed, translate again: {key}", file=sys.stderr)
 if missing:

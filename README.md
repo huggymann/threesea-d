@@ -1,25 +1,23 @@
-<img src="icons/172x172/harbour-threesea.png" width="96" alt="Threesea's icon: a speech bubble afloat in a green sea">
+<img src="icons/172x172/harbour-threesea-d.png" width="96" alt="Threesea's icon: a speech bubble afloat in a green sea">
 
-# Threesea
+# Threesea D
 
-**An unofficial [Threema](https://threema.ch) client for Sailfish OS.** Native, private, no Google.
+**An unofficial Sailfish OS app that is a *linked device* of your Threema ID**, like Threema for
+Desktop: your licensed main app (Threema for Android or iOS, or
+[Threesea](https://github.com/huggymann/harbour-threesea)) stays where it is, and Threesea D
+runs beside it on a Sailfish phone.
 
-[![CI](https://github.com/huggymann/harbour-threesea/actions/workflows/ci.yml/badge.svg)](https://github.com/huggymann/harbour-threesea/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/huggymann/harbour-threesea?label=release)](https://github.com/huggymann/harbour-threesea/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/huggymann/harbour-threesea/total)](https://github.com/huggymann/harbour-threesea/releases)
-[![Sailfish OS 5.1+](https://img.shields.io/badge/Sailfish%20OS-5.1%2B-1b9ac2)](#install)
-[![Get it with Harpoon](https://img.shields.io/badge/get%20it%20with-Harpoon-2e7d32)](#install)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+> [!WARNING]
+> **Work in progress: linking is not built yet.** threesea-d started on 2026-12-27 as a copy of
+> Threesea 0.5.4; until linking works it does nothing useful. See the plan in
+> [CLAUDE.md](CLAUDE.md) (Phase D) and [ADR 0042](docs/decisions/0042-threesea-d-a-linked-device.md).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ai-generated-white.svg">
-  <img alt="AI generated" src="docs/assets/ai-generated-black.svg" height="40">
-</picture>
-
-- 💬 **Threema on your Sailfish phone**: chats, groups, calls, Threema Desktop and Web
+- 🔗 **Only works with a licensed main app**: no license key of its own, no ID of its own
+- 💬 **What Threema for Desktop does**, on Sailfish OS
 - 🔒 **Threema's own protocol library** (`libthreema`), encrypted storage, no telemetry
-- 🐟 **Feels like Jolla's apps**: Silica UI, pulley menus, cover, notifications
-- 🔑 **Needs a Threema Libre license key** from the [Threema Shop](https://shop.threema.ch)
+- ⚖️ Threema's own apps don't put one ID on two phones, and its licence is for a single device;
+  Threema for Desktop needs no licence of its own. Threesea D follows Desktop's model. Read
+  [ADR 0042](docs/decisions/0042-threesea-d-a-linked-device.md) before you use it.
 
 > [!IMPORTANT]
 > Threesea is **made with AI**, **comes with no warranty**, and is **not affiliated with Threema**.
@@ -52,12 +50,12 @@
 releases and keeps them up to date, picking the right package for your phone
 ([forum thread](https://forum.sailfishos.org/t/obtainium-like-installer-for-sailfish-harpoon/34515)).
 
-<img src="docs/assets/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/huggymann/harbour-threesea">
+<img src="docs/assets/harpoon-qr.svg" width="160" align="right" alt="QR code: github.com/huggymann/threesea-d">
 
 1. Install Harpoon from its [latest release](https://github.com/JuhaniLehtimaeki/Harpoon/releases/latest)
    (Sailfish OS 5.0+, allow untrusted software in Settings).
 2. In Harpoon, add an app: **scan the QR code**, or paste
-   `https://github.com/huggymann/harbour-threesea`.
+   `https://github.com/huggymann/threesea-d`.
 3. Pick **full** when Harpoon asks which build you want (see [below](#full-or-lite)). Releases
    up to 0.3.1 name their files so that it can't ask: in the same dialog, set
    **Package filter (regular expression)** to `full` (or `lite`). The filter keeps working later.
@@ -67,7 +65,7 @@ recognises a Threesea you installed by hand, and shows its icon.
 
 ### By hand
 
-Download the RPM for your phone from the [releases](https://github.com/huggymann/harbour-threesea/releases/latest)
+Download the RPM for your phone from the [releases](https://github.com/huggymann/threesea-d/releases/latest)
 (`aarch64` for current phones, `armv7hl` for older ones) and open it on the phone
 ([details](docs/release.md#installing-a-release-on-a-phone)). Every release is built by GitHub
 Actions from the tagged source, with checksums and [build attestations](SECURITY.md#verifying-a-release).
@@ -119,7 +117,7 @@ Threema Web and the map server. Two exceptions, both only if you say yes:
 
 This deletes the chats and media on this phone. What comes back is what your backups hold.
 
-1. Delete `~/.local/share/org.threesea/harbour-threesea`.
+1. Delete `~/.local/share/org.threesea/harbour-threesea-d`.
 2. Restart the phone (Threesea keeps running in the background otherwise).
 3. Open Threesea, enter the license key and restore your ID from Threema Safe, an ID backup or a
    data backup.
@@ -144,7 +142,7 @@ With "Encrypt stored data" on, Threesea asks for that passphrase first. Nothing 
 
 ## Contributing
 
-Bug reports and pull requests are welcome in the [issues](https://github.com/huggymann/harbour-threesea/issues).
+Bug reports and pull requests are welcome in the [issues](https://github.com/huggymann/threesea-d/issues).
 
 Everything the AI was told and learned is in the repository, so anyone can pick up the work:
 [CLAUDE.md](CLAUDE.md) is the standing brief, [docs/](docs) has the decisions, protocol notes,
@@ -153,14 +151,14 @@ audits and the [status log](docs/STATUS.md). `scripts/check.sh` runs all checks.
 Build with Docker ([details](docs/build.md)):
 
 ```sh
-git clone --recurse-submodules --shallow-submodules https://github.com/huggymann/harbour-threesea
-cd harbour-threesea && scripts/sdk-build.sh aarch64
+git clone --recurse-submodules --shallow-submodules https://github.com/huggymann/threesea-d
+cd harbour-threesea-d && scripts/sdk-build.sh aarch64
 ```
 
 ## Contributors
 
 <!-- contributors: written by scripts/make-contributors.py from contributors.json -->
-- **[penttimus](https://github.com/penttimus)**, since 27 October 2026
+- **[penttimus](https://github.com/penttimus)**, since 27 October 2026: **new in 0.1.0**
 - **[jmpx448](https://github.com/jmpx448)**, since 8 November 2026
 - **[huggymann](https://github.com/huggymann)**, since 21 December 2026
 <!-- /contributors -->

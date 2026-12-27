@@ -16,12 +16,12 @@
 %else
 %define demo_config %{nil}
 %endif
-Name:       harbour-threesea
+Name:       harbour-threesea-d
 Summary:    Unofficial Threema client for Sailfish OS
-Version:    0.5.4
+Version:    0.1.0
 Release:    1
 License:    AGPLv3
-URL:        https://github.com/huggymann/harbour-threesea
+URL:        https://github.com/huggymann/threesea-d
 Source0:    %{name}-%{version}.tar.bz2
 Source1:    %{name}-rpmlintrc
 Requires:   sailfishsilica-qt5 >= 0.10.9
@@ -62,7 +62,7 @@ Requires:   libnice
 %endif
 
 # Harbour: the only shared libraries of our own are the map renderer's, private under
-# /usr/share/harbour-threesea/lib: nothing to provide, and nothing to require from elsewhere for them.
+# /usr/share/harbour-threesea-d/lib: nothing to provide, and nothing to require from elsewhere for them.
 %define __provides_exclude_from ^%{_datadir}/.*$
 %define __requires_exclude ^libQMapLibre.*$
 
@@ -130,8 +130,8 @@ sed -i 's/^Permissions=.*/&;Sensors/' \
 # Enabled for every user's session (the app itself does nothing if the user switched
 # background running off).
 mkdir -p %{buildroot}/usr/lib/systemd/user/post-user-session.target.wants
-ln -s ../harbour-threesea.service \
-    %{buildroot}/usr/lib/systemd/user/post-user-session.target.wants/harbour-threesea.service
+ln -s ../harbour-threesea-d.service \
+    %{buildroot}/usr/lib/systemd/user/post-user-session.target.wants/harbour-threesea-d.service
 %endif
 
 %if %{with full}
@@ -145,7 +145,7 @@ pids=""
 uids=""
 for proc in /proc/[0-9]*; do
     case "$(readlink "$proc/exe" 2>/dev/null)" in
-        /usr/bin/harbour-threesea|"/usr/bin/harbour-threesea (deleted)")
+        /usr/bin/harbour-threesea-d|"/usr/bin/harbour-threesea-d (deleted)")
             pids="$pids ${proc#/proc/}"
             uid=$(stat -c %u "$proc" 2>/dev/null) || continue
             case " $uids " in *" $uid "*) ;; *) uids="$uids $uid" ;; esac
@@ -167,8 +167,8 @@ if [ -n "$pids" ]; then
         [ -S "$bus" ] || continue
         (runuser -u "$user" -- env XDG_RUNTIME_DIR=/run/user/$uid \
             DBUS_SESSION_BUS_ADDRESS=unix:path=$bus \
-            /usr/bin/gdbus call --session --timeout 60 --dest org.threesea.harbour-threesea \
-            --object-path / --method org.threesea.harbourthreesea.background \
+            /usr/bin/gdbus call --session --timeout 60 --dest org.threesea.harbour-threesea-d \
+            --object-path / --method org.threesea.harbourthreesead.background \
             >/dev/null 2>&1 &) || :
     done
 fi
@@ -179,7 +179,7 @@ exit 0
 if [ "$1" = 0 ]; then
     for proc in /proc/[0-9]*; do
         case "$(readlink "$proc/exe" 2>/dev/null)" in
-            /usr/bin/harbour-threesea|"/usr/bin/harbour-threesea (deleted)")
+            /usr/bin/harbour-threesea-d|"/usr/bin/harbour-threesea-d (deleted)")
                 kill -TERM "${proc#/proc/}" 2>/dev/null || : ;;
         esac
     done
@@ -194,7 +194,7 @@ exit 0
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 %if %{with full}
-/usr/lib/systemd/user/harbour-threesea.service
-/usr/share/lipstick/notificationcategories/x-threesea.call.conf
-/usr/lib/systemd/user/post-user-session.target.wants/harbour-threesea.service
+/usr/lib/systemd/user/harbour-threesea-d.service
+/usr/share/lipstick/notificationcategories/x-threesea-d.call.conf
+/usr/lib/systemd/user/post-user-session.target.wants/harbour-threesea-d.service
 %endif

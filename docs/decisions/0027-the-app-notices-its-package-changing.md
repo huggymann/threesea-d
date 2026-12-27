@@ -13,7 +13,7 @@ to reach its settings.
 ## Decision
 
 At the start the app notes device, inode, size and time of its main QML file under
-/usr/share/harbour-threesea, and compares them on the wake job's tick, every five minutes while the
+/usr/share/harbour-threesea-d, and compares them on the wake job's tick, every five minutes while the
 device is up, when the app comes to the front and for a call wanting the window. Not the executable:
 Sailjail passes `--private-bin`, so inside the sandbox /usr/bin holds a copy that never changes, while
 /usr/share/<app> is the real directory. It says nothing unless sure: a path that can't be looked at

@@ -13,8 +13,8 @@ store.
 - The flavours are **Lite** (the Jolla Store's rules: same process only, no calls, no service at
   login) and **Full** (a systemd user service that starts at login, calls). Build: `FLAVOUR=lite`
   or `FLAVOUR=full` (the default) for `scripts/sdk-build.sh`; `%bcond_with full` in the spec,
-  `CONFIG+=full` for qmake, `THREESEA_FULL` in C++. The package stays `harbour-threesea` in both
-  (one or the other is installed); the RPM files are named `harbour-threesea-<flavour>-…rpm`.
+  `CONFIG+=full` for qmake, `THREESEA_FULL` in C++. The package stays `harbour-threesea-d` in both
+  (one or the other is installed); the RPM files are named `harbour-threesea-d-<flavour>-…rpm`.
 - Builds for GitHub (both flavours) can **check for updates** (`core/src/updates.rs`):
   - off until the user agrees; asked once when the chat list first shows after setup
     (`UpdateCheckDialog`), switchable in Settings → Advanced;
@@ -22,7 +22,7 @@ store.
     request, so failures count too), or on "Check for updates now"; the request runs as a task
     of its own and reports back by events, so the core doesn't wait for GitHub;
   - one HTTPS GET to `api.github.com/repos/<repository>/releases/latest` (`REPOSITORY` in
-    `core/src/updates.rs`: this fork, `huggymann/harbour-threesea`, from 0.5.2 on; up to 0.5.0
+    `core/src/updates.rs`: this fork, `huggymann/threesea-d`, from 0.5.2 on; up to 0.5.0
     it was `penttimus/harbour-threesea`, whose builds keep asking there), ordinary
     WebPKI (GitHub's keys are not pinned), no redirects, at most 1 MiB read; nothing about the
     user in it but the app version (User-Agent). GitHub sees the IP address, which the texts say;
@@ -36,5 +36,5 @@ store.
 
 **Consequences.** CLAUDE.md §7.6 names this the second exception to "no third-party endpoints"
 (after user-allowed self-hosted Threema Web servers, ADR 0013). Releases must be tagged
-`v<version>` with the version in `rpm/harbour-threesea.spec` and `core/Cargo.toml`; drafts and
+`v<version>` with the version in `rpm/harbour-threesea-d.spec` and `core/Cargo.toml`; drafts and
 pre-releases are not offered. The older ADRs keep "Harbour"/"Chum" with a note on top.

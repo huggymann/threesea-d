@@ -303,7 +303,7 @@ browser, `connected`, `stopped`; `error`: a fixed failure code, never the server
 
 ## D-Bus (notification actions)
 
-Service `org.threesea.harbour-threesea`, object `/`, interface `org.threesea.harbourthreesea`:
+Service `org.threesea.harbour-threesea-d`, object `/`, interface `org.threesea.harbourthreesead`:
 `openChat(identity)` (tap), `openMessage(identity, message)` (tap on a reactions' notification:
 the chat at the message with that local id), `reply(identity, token, text)` (input action "Reply": lipstick appends
 the typed text), `markRead(identity, token)`, `activate()`, `activate(urls)`, `showUpdate()`,

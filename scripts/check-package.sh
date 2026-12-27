@@ -9,7 +9,7 @@
 #   dialog).
 # Fails, naming the file and the marker, on anything found.
 #
-# Usage: scripts/check-package.sh [--store] RPMS/full/harbour-threesea-0.2.0-1.aarch64-full.rpm ...
+# Usage: scripts/check-package.sh [--store] RPMS/full/harbour-threesea-d-0.2.0-1.aarch64-full.rpm ...
 set -eu
 SFOS=${SFOS_VERSION:-5.1.0.11}
 IMAGE=harbour-threesea-sdk:$SFOS
@@ -38,7 +38,7 @@ for RPM in "$@"; do
     D=$(mktemp -d)
     cd "$D"
     rpm2cpio /in/package.rpm | cpio -idm --quiet
-    S=usr/share/harbour-threesea
+    S=usr/share/harbour-threesea-d
     bad=0
     for f in LICENSE THIRD-PARTY-NOTICES.txt; do
       [ -s "$S/licenses/$f" ] || { echo "missing: /$S/licenses/$f"; bad=1; }
@@ -46,16 +46,16 @@ for RPM in "$@"; do
     # Markers of the emulator-only demo data (core/src/demo.rs, the D-Bus methods in bridge/).
     if [ "$PHONE" = 1 ]; then
       for marker in demoData DemoData demoCall demoIncoming DEMO000 THREESEA_DEMO Lindqvist; do
-        if strings -a usr/bin/harbour-threesea | grep -q -F "$marker"; then
-          echo "demo marker \"$marker\" in /usr/bin/harbour-threesea"; bad=1
+        if strings -a usr/bin/harbour-threesea-d | grep -q -F "$marker"; then
+          echo "demo marker \"$marker\" in /usr/bin/harbour-threesea-d"; bad=1
         fi
         found=$(grep -r -l -F "$marker" "$S" || true)
         [ -z "$found" ] || { echo "demo marker \"$marker\" in: $found"; bad=1; }
       done
     fi
     if [ "$STORE" = 1 ]; then
-      if strings -a usr/bin/harbour-threesea | grep -q -F api.github.com; then
-        echo "update check host in /usr/bin/harbour-threesea"; bad=1
+      if strings -a usr/bin/harbour-threesea-d | grep -q -F api.github.com; then
+        echo "update check host in /usr/bin/harbour-threesea-d"; bad=1
       fi
       found=$(grep -r -l -F api.github.com "$S" || true)
       [ -z "$found" ] || { echo "update check host in: $found"; bad=1; }

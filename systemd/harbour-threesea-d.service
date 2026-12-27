@@ -13,7 +13,7 @@ After=lipstick.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/bin/gdbus call --session --timeout 120 --dest org.threesea.harbour-threesea --object-path / --method org.threesea.harbourthreesea.background
+ExecStart=/usr/bin/gdbus call --session --timeout 120 --dest org.threesea.harbour-threesea-d --object-path / --method org.threesea.harbourthreesead.background
 
 [Install]
 WantedBy=post-user-session.target

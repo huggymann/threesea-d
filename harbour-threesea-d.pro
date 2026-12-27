@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-TARGET = harbour-threesea
+TARGET = harbour-threesea-d
 
-VERSION = 0.5.4
+VERSION = 0.1.0
 DEFINES += APP_VERSION=\\\"$$VERSION\\\"
 
 # i18n: id-based (qsTrId) like Jolla's apps. The base .ts carries the engineering English
@@ -19,7 +19,7 @@ CORE_LIB = $$PWD/target/$$RUST_TRIPLE/release/libthreesea_core.a
 # Hardening beyond the SDK's optflags (plain -fstack-protector, no RELRO flags): full RELRO for the
 # binary, which parses network data and media through native libraries, the stronger stack
 # protection, and checked libc calls also where optflags don't reach (the AEC wrapper below). The
-# core (scripts/build-core.sh) and the bundled echo canceller (rpm/harbour-threesea.spec) get the same.
+# core (scripts/build-core.sh) and the bundled echo canceller (rpm/harbour-threesea-d.spec) get the same.
 HARDENING_FLAGS = -fstack-protector-strong -D_FORTIFY_SOURCE=2
 QMAKE_CXXFLAGS += $$HARDENING_FLAGS
 QMAKE_LFLAGS += -Wl,-z,relro,-z,now
@@ -97,15 +97,15 @@ HEADERS += \
     bridge/voicerecorder.h
 
 DISTFILES += \
-    notifications/x-threesea.call.conf \
-    qml/harbour-threesea.qml \
+    notifications/x-threesea-d.call.conf \
+    qml/harbour-threesea-d.qml \
     qml/cover/CoverPage.qml \
     qml/pages/*.qml \
     qml/pages/settings/*.qml \
     qml/components/*.qml \
     qml/components/*.js \
-    rpm/harbour-threesea.spec \
-    harbour-threesea.desktop
+    rpm/harbour-threesea-d.spec \
+    harbour-threesea-d.desktop
 
 SAILFISHAPP_ICONS = 86x86 108x108 128x128 172x172
 
@@ -138,11 +138,11 @@ demo: DEFINES += THREESEA_DEMO
 # them.
 full {
     DEFINES += THREESEA_FULL
-    service.files = systemd/harbour-threesea.service
+    service.files = systemd/harbour-threesea-d.service
     service.path = /usr/lib/systemd/user
     INSTALLS += service
     # An incoming call's notification (priority, display on); lipstick reads these by category.
-    callnotification.files = notifications/x-threesea.call.conf
+    callnotification.files = notifications/x-threesea-d.call.conf
     callnotification.path = /usr/share/lipstick/notificationcategories
     INSTALLS += callnotification
     # Calls (ADR 0012): the media engine on the system's GStreamer webrtcbin.
@@ -167,7 +167,7 @@ full {
     isEmpty(WAP_PREFIX): WAP_PREFIX = $$PWD/target/wap
     WAP_PC = PKG_CONFIG_PATH=$$WAP_PREFIX/lib/pkgconfig pkg-config
     WAP_CFLAGS = $$system($$WAP_PC --cflags webrtc-audio-processing-2)
-    isEmpty(WAP_CFLAGS): error("webrtc-audio-processing missing in $$WAP_PREFIX (see rpm/harbour-threesea.spec)")
+    isEmpty(WAP_CFLAGS): error("webrtc-audio-processing missing in $$WAP_PREFIX (see rpm/harbour-threesea-d.spec)")
     AEC_SOURCES = bridge/aec/echocanceller.cpp
     aec.input = AEC_SOURCES
     aec.output = ${QMAKE_FILE_BASE}.o
@@ -181,9 +181,9 @@ DISTFILES += bridge/callwindow.cpp bridge/callwindow.h bridge/callengine.cpp bri
     bridge/earpieceplayer.cpp bridge/earpieceplayer.h bridge/videotranscoder.cpp bridge/videotranscoder.h \
     bridge/voicetranscoder.cpp bridge/voicetranscoder.h \
     bridge/callclass.cpp bridge/callclass.h bridge/callvolume.cpp bridge/callvolume.h bridge/headsetvolume.h bridge/systemkeys.h
-DISTFILES += systemd/harbour-threesea.service
+DISTFILES += systemd/harbour-threesea-d.service
 
-TRANSLATIONS += translations/harbour-threesea.ts \
+TRANSLATIONS += translations/harbour-threesea-d.ts \
     translations/harbour-threesea-de.ts \
-    translations/harbour-threesea-fr.ts \
-    translations/harbour-threesea-fi.ts
+    translations/harbour-threesea-d-fr.ts \
+    translations/harbour-threesea-d-fi.ts

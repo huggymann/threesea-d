@@ -12,7 +12,7 @@
 
 const char *DBusInterface::serviceName()
 {
-    return "org.threesea.harbour-threesea";
+    return "org.threesea.harbour-threesea-d";
 }
 
 const char *DBusInterface::objectPath()
@@ -22,7 +22,7 @@ const char *DBusInterface::objectPath()
 
 const char *DBusInterface::interfaceName()
 {
-    return "org.threesea.harbourthreesea";
+    return "org.threesea.harbourthreesead";
 }
 
 DBusInterface::DBusInterface(QObject *parent)

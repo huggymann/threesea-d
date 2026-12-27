@@ -14,7 +14,7 @@ refuses it).
 ## Decision
 
 - MapLibre Native's Qt bindings and rinigus' QML module `MapboxMap` (the versions Chum builds for
-  Pure Maps), built in our SDK image and bundled privately under `/usr/share/harbour-threesea/lib`,
+  Pure Maps), built in our SDK image and bundled privately under `/usr/share/harbour-threesea-d/lib`,
   in Lite and Full (`scripts/maplibre`, docs/build.md). Jolla's validator accepts it.
 - MapLibre downloads with curl, not through the core. Our patch to its downloader refuses every
   URL outside one origin before any lookup, pins that origin's keys, follows no redirect and

@@ -170,7 +170,7 @@ Page {
             Item { width: 1; height: Theme.paddingLarge }
 
             InfoLabel {
-                //% "With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first."
+                //% "With a lock you can also make chats private: they are hidden from the chat list and are opened from its bottom menu. If you forget the app lock's PIN or passphrase, the way back in is to delete Threesea's data folder .local/share/org.threesea/harbour-threesea-d with the chats and media in it, restart the phone and restore from a backup. A passphrase for the stored data stays set: Threesea asks for it first."
                 text: qsTrId("threesea-la-app-lock-about")
                 font.pixelSize: Theme.fontSizeSmall
             }

@@ -5,8 +5,8 @@
 # 2. cross-builds the Rust core per arch (scripts/build-core.sh, as the host user), and the map
 #    renderer once per arch (scripts/maplibre/build.sh, kept in target/maplibre),
 # 3. packages with mb2 inside the SDK (as the SDK user, on a private copy of the tree),
-# and drops the RPMs into ./RPMS/<flavour>, named harbour-threesea-<flavour>-<version>…rpm (the
-# package itself is harbour-threesea in both: one or the other is installed).
+# and drops the RPMs into ./RPMS/<flavour>, named harbour-threesea-d-<flavour>-<version>…rpm (the
+# package itself is harbour-threesea-d in both: one or the other is installed).
 #
 # Usage: scripts/sdk-build.sh [aarch64|armv7hl|i486 ...]   (default: all three)
 # FLAVOUR_SUFFIX=0 keeps the plain RPM name (for a Jolla Store submission).
@@ -50,32 +50,32 @@ for ARCH in $ARCHES; do
       mkdir -p $B/target/maplibre
       cp -a $M/core/usr/lib*/libQMapLibre.so.3* $M/qml/MapboxMap $B/target/maplibre/
       if [ "$FLAVOUR" = full ]; then
-        sed -i "s/^%bcond_with full$/%bcond_without full/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with full$/%bcond_without full/" $B/rpm/harbour-threesea-d.spec
       fi
       if [ "$STORE" = 1 ]; then
-        sed -i "s/^%bcond_with store$/%bcond_without store/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with store$/%bcond_without store/" $B/rpm/harbour-threesea-d.spec
       fi
       # The demo chats come with the emulator build only (i486), like the core feature.
       if [ "$ARCH" = i486 ]; then
-        sed -i "s/^%bcond_with demo$/%bcond_without demo/" $B/rpm/harbour-threesea.spec
+        sed -i "s/^%bcond_with demo$/%bcond_without demo/" $B/rpm/harbour-threesea-d.spec
       fi
-      # The known rpmlint noise (rpm/harbour-threesea-rpmlintrc): mb2 runs rpmlint without -f,
+      # The known rpmlint noise (rpm/harbour-threesea-d-rpmlintrc): mb2 runs rpmlint without -f,
       # which then reads the one rpmlintrc beside the package.
-      mkdir -p $B/RPMS && cp $B/rpm/harbour-threesea-rpmlintrc $B/RPMS/
+      mkdir -p $B/RPMS && cp $B/rpm/harbour-threesea-d-rpmlintrc $B/RPMS/
       cd $B && mb2 -t SailfishOS-$SFOS-$ARCH build >&2
-      tar cf - -C $B/RPMS --exclude=harbour-threesea-rpmlintrc .' | tar xf - -C "$OUT"
+      tar cf - -C $B/RPMS --exclude=harbour-threesea-d-rpmlintrc .' | tar xf - -C "$OUT"
 done
-# The flavour into the file names, after the architecture (harbour-threesea-0.1.0-1.aarch64.rpm →
-# harbour-threesea-0.1.0-1.aarch64-full.rpm), so both can sit side by side in a release. Not before
+# The flavour into the file names, after the architecture (harbour-threesea-d-0.1.0-1.aarch64.rpm →
+# harbour-threesea-d-0.1.0-1.aarch64-full.rpm), so both can sit side by side in a release. Not before
 # the version: installers that read the package from the file name (Harpoon) take what stands there
-# for its name, and the package is harbour-threesea in both flavours.
+# for its name, and the package is harbour-threesea-d in both flavours.
 # FLAVOUR_SUFFIX=0 keeps the plain name: the Jolla Store requires the file to be called
 # <package>-<version>-<release>.<arch>.rpm (scripts/validate-rpm.sh says so too).
 if [ "${FLAVOUR_SUFFIX:-1}" = 0 ]; then
   ls -1 "$OUT"/*.rpm
   exit 0
 fi
-for f in "$OUT"/harbour-threesea-[0-9]*.rpm "$OUT"/harbour-threesea-debug*-[0-9]*.rpm; do
+for f in "$OUT"/harbour-threesea-d-[0-9]*.rpm "$OUT"/harbour-threesea-debug*-[0-9]*.rpm; do
   [ -e "$f" ] || continue
   case "$f" in *-"$FLAVOUR".rpm) continue ;; esac
   mv -f "$f" "${f%.rpm}-$FLAVOUR.rpm"

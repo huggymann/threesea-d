@@ -169,6 +169,6 @@ jobs:
       # The Lite flavour is what the Jolla Store takes: Jolla's own validator must pass.
       - name: Harbour validation (Lite)
         if: matrix.flavour == 'lite'
-        run: scripts/validate-rpm.sh RPMS/lite/harbour-threesea-*-1.${{ matrix.arch }}.rpm
+        run: scripts/validate-rpm.sh RPMS/lite/harbour-threesea-d-*-1.${{ matrix.arch }}.rpm
       - name: Look inside the package
-        run: scripts/check-package.sh RPMS/${{ matrix.flavour }}/harbour-threesea-[0-9]*-1.${{ matrix.arch }}.rpm
+        run: scripts/check-package.sh RPMS/${{ matrix.flavour }}/harbour-threesea-d-[0-9]*-1.${{ matrix.arch }}.rpm

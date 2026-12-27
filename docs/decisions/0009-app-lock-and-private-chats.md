@@ -75,7 +75,7 @@ stored blob. Minimum length stays 8 (Android's master key passphrase).
 
 The lock used to be just its page: any pop or replace could remove it, and whether it was due was
 only decided when the app came back. Now `window.locked` stands from the moment the app locks
-until the PIN was accepted, and `settleStack()` (`qml/harbour-threesea.qml`) keeps the page on top,
+until the PIN was accepted, and `settleStack()` (`qml/harbour-threesea-d.qml`) keeps the page on top,
 also after a transition or when anything else took it away. The license page goes under it, since
 it shows the stored key. Links, notifications and shares wait until after the PIN.
 

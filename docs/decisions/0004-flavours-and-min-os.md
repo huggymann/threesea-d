@@ -17,7 +17,7 @@ service (Whisperfish's approach).
   - **Harbour**: Jolla Store rules only. Connection lives in the app process; the window can be
     closed without quitting (`quitOnLastWindowClosed = false`), `Nemo.KeepAlive` `BackgroundJob`
     for wakeups. Launching goes through D-Bus (`X-Maemo-Service/Object-Path/Method` in the
-    .desktop + `ExecDBus=harbour-threesea` in X-Sailjail, which Sailjail turns into a D-Bus
+    .desktop + `ExecDBus=harbour-threesea-d` in X-Sailjail, which Sailjail turns into a D-Bus
     activation file): the launcher calls `activate()` on the running, windowless process instead
     of hitting mapplauncherd's single-instance lock (held by firejail). Notification taps use the
     same service (`openChat`). Implemented in Phase 2 (bridge/main.cpp, bridge/dbusinterface.cpp).
