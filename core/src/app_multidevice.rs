@@ -868,7 +868,7 @@ impl Shared {
 
 /// A picture another device changed is here, or removed (`data`). All it changes goes in one store
 /// step, with the end of the note that it is to be done.
-fn store_synced_picture(
+pub(crate) fn store_synced_picture(
     store: &Store,
     media: &crate::media::MediaStore,
     target: &str,

@@ -361,13 +361,15 @@ current one has known-broken core functionality.
 
 The phases below are harbour-threesea's and done; threesea-d's own plan is this one.
 
-- D0 *(in progress)*: the repository: copy, the names of its own (package, D-Bus, Secrets,
+- D0 *(done 2026-12-27)*: the repository: copy, the names of its own (package, D-Bus, Secrets,
   notification category, data folder), it builds and passes the checks, CI on GitHub.
 - D1: join as the new device in the core: rendezvous as RID (the `request to join` QR code),
   the rendezvous path hash shown, `Begin`, the blobs, `EssentialData` into the store (the
   reverse of `join.rs`), registration with the mediator (own device ids, `DeviceInfo` platform
   `UNSPECIFIED`, label "Threesea D (Sailfish OS)"), `Registered`. Tested against our own
-  existing-device code in one process.
+  existing-device code in one process. *(done 2026-12-27 as the core's pieces:
+  `rendezvous::JoinRequest`, `RendezvousLink::initiate`, `joining.rs`; the app's commands that
+  run them in order, connect and send `Registered` come with D2's setup page)*
 - D2: setup is linking only (the QR code, the emojis, progress); off: license check, ID
   creation, restore, Threema Safe, ID export, revocation password, linking the own e-mail or
   phone number, linking further devices, Threema Web, PFS settings, data backup; "Delete ID and

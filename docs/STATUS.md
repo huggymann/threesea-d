@@ -1,5 +1,17 @@
 # Status
 
+## Phase D — the linked device (threesea-d, from 2026-12-27; ADR 0042)
+
+- D0 done: the repository with names of its own, CI on GitHub.
+- D1 done in the core: the `request to join` code (`rendezvous::JoinRequest`), the rendezvous
+  as the new device (`RendezvousLink::initiate`, the existing device nominates), `Begin`, the
+  pictures and `EssentialData` checked and written into an empty store (`joining.rs`; pictures
+  that came along stored from their data, others fetched from the blob mirror later), random
+  device ids with the slot expected `NEW`, the label "Threesea D (Sailfish OS)", and
+  `NdToEd.Registered`. Tested in one process against our existing-device code (`join.rs`).
+- Next, D2: the setup page (QR code, emojis, progress) and the app's commands that run D1's
+  pieces in order; the main app's features off.
+
 ## Phase 0 — Toolchain and skeleton (2026-10-21)
 
 Done:

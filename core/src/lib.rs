@@ -57,6 +57,7 @@ pub mod group_calls;
 pub mod groups;
 pub mod https;
 pub mod join;
+pub mod joining;
 pub mod links;
 pub mod media;
 pub mod mentions;
