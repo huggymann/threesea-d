@@ -34,10 +34,6 @@ const DEVICES_REPLY_LIMIT: Duration = Duration::from_secs(50);
 const DROP_REPLY_LIMIT: Duration = Duration::from_secs(200);
 /// Removing the ID: how long to wait for the device group; past this the ID goes all the same.
 const REMOVAL_DROP_LIMIT: Duration = Duration::from_secs(60);
-/// How often to look whether this device is alone in its group (Android: hourly, and a removal on
-/// another device gives no other signal); a little under the hourly maintenance.
-const ALONE_CHECK_INTERVAL: Duration = Duration::from_secs(50 * 60);
-
 /// No connection is shown as such by the UI; the server's or protocol's "no" keeps its text.
 fn device_group_error(error: DeviceGroupError) -> ApiError {
     match error {
@@ -208,36 +204,12 @@ impl Shared {
             .filter(|device| device["current"] != true)
             .count();
         if others == 0 {
-            self.deactivate_if_alone();
+            // threesea-d is a linked device: alone in the group it can't go on as a main app,
+            // so it doesn't end multi-device like Android's `DeactivateMultiDeviceIfAloneTask`
+            // (ADR 0042). What being dropped means for it is D3's (CLAUDE.md §9).
+            tracing::info!("no other device in the group");
         }
         Ok(devices)
-    }
-
-    /// Multi-device ends if this device turns out to be the only one in the group; the
-    /// connection decides from the mediator's list and reports it as an event. Android's
-    /// `DeactivateMultiDeviceIfAloneTask`.
-    fn deactivate_if_alone(&self) {
-        if matches!(self.store.multi_device(), Ok(Some(_))) {
-            let (reply, _answer) = oneshot::channel();
-            self.tell_connection(ToConnection::DropDevices {
-                ids: Some(Vec::new()),
-                reply,
-            });
-        }
-    }
-
-    /// The periodic form of that, from `maintenance` and when connected.
-    pub(crate) fn check_device_group(&self) {
-        let now = tokio::time::Instant::now();
-        if self
-            .last_group_check
-            .get()
-            .is_some_and(|at| now.duration_since(at) < ALONE_CHECK_INTERVAL)
-        {
-            return;
-        }
-        self.last_group_check.set(Some(now));
-        self.deactivate_if_alone();
     }
 
     /// This device's label, as the other devices show it.
@@ -2330,8 +2302,9 @@ mod tests {
         assert!(devices[0].get("rawId").is_none(), "hex ids only for the UI");
     }
 
+    /// threesea-d is a linked device: finding itself alone, it stays in the group (ADR 0042).
     #[tokio::test(flavor = "current_thread")]
-    async fn the_page_finding_only_this_device_checks_whether_it_is_alone() {
+    async fn the_page_finding_only_this_device_leaves_the_group_as_it_is() {
         let (_dir, mut app) = app();
         let mut rx = in_a_group(&mut app);
         let connection = async {
@@ -2342,11 +2315,8 @@ mod tests {
         };
         let (result, ()) = tokio::join!(app.linked_devices_checked(), connection);
         result.unwrap();
-        assert!(matches!(
-            rx.try_recv(),
-            Ok(ToConnection::DropDevices { ids: Some(ids), .. }) if ids.is_empty()
-        ));
-        // With another device, nothing.
+        assert!(rx.try_recv().is_err());
+        // With another device, nothing either.
         let connection = async {
             let Some(ToConnection::Devices(reply)) = rx.recv().await else {
                 panic!("expected the list");
@@ -2356,26 +2326,6 @@ mod tests {
         let (result, ()) = tokio::join!(app.linked_devices_checked(), connection);
         result.unwrap();
         assert!(rx.try_recv().is_err());
-    }
-
-    #[tokio::test(flavor = "current_thread")]
-    async fn the_periodic_check_runs_about_hourly_and_only_with_multi_device() {
-        let (_dir, app) = app();
-        let (tx, mut rx) = mpsc::unbounded_channel();
-        app.connection.replace(Some(tx));
-        app.check_device_group();
-        assert!(rx.try_recv().is_err(), "no device group, nothing to check");
-        app.store
-            .set_multi_device(Some(&Properties::generate()))
-            .unwrap();
-        app.last_group_check.set(None);
-        app.check_device_group();
-        assert!(matches!(
-            rx.try_recv(),
-            Ok(ToConnection::DropDevices { ids: Some(ids), .. }) if ids.is_empty()
-        ));
-        app.check_device_group();
-        assert!(rx.try_recv().is_err(), "not again so soon");
     }
 
     fn before_handover() -> JoinOutcome {

@@ -764,6 +764,14 @@ pub enum Command {
     /// the linked devices once the new device has registered.
     ConfirmLinking,
     CancelLinking,
+    /// threesea-d's setup (ADR 0042, app_joining.rs): a new code to show as a QR code
+    /// (`{text, size, bits}`).
+    JoinStart,
+    /// Until the main app scanned the code: `{emojis: [3]}` to compare.
+    JoinWait,
+    /// Until the main app sent its data: `{identity}`; the app is ready then.
+    JoinReceive,
+    JoinCancel,
     /// Calls (ADR 0012, see app_calls.rs and docs/ffi.md).
     CallTurnServers {
         identity: String,
@@ -1507,13 +1515,18 @@ pub struct Shared {
     pub(crate) turn_servers: std::cell::RefCell<Option<(crate::directory::TurnServers, i64)>>,
     /// Device linking between the scan and the emoji confirmation.
     pub(crate) pending_link: std::cell::RefCell<Option<crate::rendezvous::RendezvousLink>>,
+    /// threesea-d's setup: the code shown, until the main app scanned it.
+    pub(crate) pending_join: std::cell::RefCell<Option<crate::rendezvous::JoinRequest>>,
+    /// threesea-d's setup: the link to the main app after the data came, until the mediator
+    /// took us (`App::joined_online`).
+    pub(crate) join_registering: std::cell::RefCell<Option<crate::rendezvous::RendezvousLink>>,
+    /// Ends the setup step that waits (`joinCancel`).
+    pub(crate) join_cancel: tokio::sync::Notify,
     /// Events for the UI caused by handling a command (e.g. a Safe import the command ran);
     /// the core loop emits and clears them after every command.
     pub(crate) pending_ui_events: std::cell::RefCell<Vec<&'static str>>,
     /// When the pending Safe import was last tried automatically (reconnect rate limit).
     pub(crate) last_import_attempt: std::cell::Cell<Option<tokio::time::Instant>>,
-    /// When this device last looked whether it is alone in its device group.
-    pub(crate) last_group_check: std::cell::Cell<Option<tokio::time::Instant>>,
     /// Private chats readable (ADR 0009); memory only, starts locked.
     pub(crate) unlocked: std::cell::Cell<bool>,
     /// Counts locks, chats marked private and deletions of all data: a share asked for before one
@@ -1669,9 +1682,11 @@ impl App {
             group_call_tasks: crate::app_group_calls::GroupCallTasks::default(),
             turn_servers: std::cell::RefCell::default(),
             pending_link: std::cell::RefCell::default(),
+            pending_join: std::cell::RefCell::default(),
+            join_registering: std::cell::RefCell::default(),
+            join_cancel: tokio::sync::Notify::new(),
             pending_ui_events: std::cell::RefCell::default(),
             last_import_attempt: std::cell::Cell::default(),
-            last_group_check: std::cell::Cell::default(),
             unlocked: std::cell::Cell::default(),
             shares_voided: std::rc::Rc::default(),
             shares_closed: Arc::default(),
@@ -2639,6 +2654,22 @@ impl App {
                 )
                 .await
             }
+            Command::JoinStart => {
+                self.detached(Lane::Free, |app| async move { app.join_start().await })
+                    .await
+            }
+            Command::JoinWait => {
+                self.detached(Lane::Free, |app| async move { app.join_wait().await })
+                    .await
+            }
+            Command::JoinReceive => {
+                self.detached(Lane::InTurn, |app| async move { app.join_receive().await })
+                    .await
+            }
+            Command::JoinCancel => {
+                self.detached(Lane::Free, |app| async move { app.join_cancel().await })
+                    .await
+            }
             Command::CancelLinking => {
                 // In turn: a page closing while the connection comes up asks this before there is
                 // anything to cancel.
@@ -2882,10 +2913,12 @@ impl App {
 
     fn status(&self) -> Result<Value, ApiError> {
         let identity = self.store.identity()?;
-        let state = match (&identity, self.license_valid()?) {
-            (_, false) => "needsLicense",
-            (None, true) => "needsIdentity",
-            (Some(_), true) => "ready",
+        // threesea-d has no license and no ID of its own: it is linked to a main app or set up
+        // by linking (ADR 0042).
+        let state = if identity.is_some() {
+            "ready"
+        } else {
+            "needsLink"
         };
         Ok(json!({
             "state": state,
@@ -3620,13 +3653,7 @@ mod tests {
                 .is_some()
         );
 
-        // The directory's no: back to the license page, and it stays that way after a restart.
-        let no = DirectoryError::Server("This license key is invalid or expired.".into());
-        assert!(app.apply_license_answer(Err(no)).unwrap());
-        assert_eq!(state(&mut app), "needsLicense");
-        let status = app.license_status().unwrap();
-        assert_eq!(status["key"], "ABCDE-12345", "for the page to show");
-        assert_eq!(status["refused"], "This license key is invalid or expired.");
+        // threesea-d needs no license of its own (ADR 0042): its connection doesn't ask.
     }
 
     #[tokio::test(flavor = "current_thread")]
@@ -3838,24 +3865,6 @@ mod tests {
     }
 
     #[test]
-    fn the_license_key_can_be_changed_until_there_is_an_id() {
-        let (_dir, mut app) = app();
-        app.store
-            .set_setting(keys::LICENSE_KEY, "ABCDE-12345")
-            .unwrap();
-        assert_eq!(state(&mut app), "needsIdentity");
-        assert_eq!(app.forget_license().unwrap()["state"], "needsLicense");
-        assert_eq!(app.store.setting(keys::LICENSE_KEY).unwrap(), None);
-
-        let (_dir, mut app) = licensed_app();
-        assert!(matches!(
-            app.forget_license(),
-            Err(ApiError::IdentityExists)
-        ));
-        assert_eq!(state(&mut app), "ready");
-    }
-
-    #[test]
     fn a_new_or_restored_id_is_asked_for_a_nickname_once() {
         fn ask(app: &App) -> bool {
             app.profile_json().unwrap()["askNickname"] == true
@@ -3984,23 +3993,6 @@ mod tests {
     }
 
     #[test]
-    fn a_refusal_that_was_never_the_directorys_is_forgotten() {
-        let (_dir, mut app) = licensed_app();
-        for text in [
-            "Too many requests, please try again later.",
-            "Unknown server error",
-        ] {
-            app.store.set_setting(keys::LICENSE_REFUSED, text).unwrap();
-            forget_false_refusal(&app.store).unwrap();
-            assert_eq!(state(&mut app), "ready", "{text}");
-        }
-        let real = "This license key is invalid or expired.";
-        app.store.set_setting(keys::LICENSE_REFUSED, real).unwrap();
-        forget_false_refusal(&app.store).unwrap();
-        assert_eq!(state(&mut app), "needsLicense");
-    }
-
-    #[test]
     fn rate_limits_and_silence_have_their_own_kinds() {
         for (error, kind) in [
             (DirectoryError::RateLimited, "rateLimited"),
@@ -4051,29 +4043,20 @@ mod tests {
             .await;
     }
 
+    /// threesea-d has no license and no ID of its own (ADR 0042): without an ID it is set up by
+    /// linking; with one it runs and connects, a license key or not.
     #[tokio::test(flavor = "current_thread")]
-    async fn no_connection_after_the_directorys_no() {
+    async fn a_linked_device_needs_no_license() {
+        let (_dir, mut app) = app();
+        assert_eq!(state(&mut app), "needsLink");
         tokio::task::LocalSet::new()
             .run_until(async {
                 let (_dir, mut app) = licensed_app();
-                assert!(app.ensure_connection().is_some(), "licensed: connects");
-                let no = DirectoryError::Server("no".into());
-                assert!(app.apply_license_answer(Err(no)).unwrap());
-                assert!(
-                    app.connection.borrow().is_none(),
-                    "the running one is stopped"
-                );
-                assert!(app.ensure_connection().is_none(), "and none starts");
-                assert!(app.maintenance().await.is_empty(), "nothing else goes out");
+                app.store.delete_setting(keys::LICENSE_KEY).unwrap();
+                assert_eq!(state(&mut app), "ready");
+                assert!(app.ensure_connection().is_some(), "connects");
             })
             .await;
-    }
-
-    #[test]
-    fn an_id_without_a_key_needs_a_license() {
-        let (_dir, mut app) = licensed_app();
-        app.store.delete_setting(keys::LICENSE_KEY).unwrap();
-        assert_eq!(state(&mut app), "needsLicense");
     }
 
     #[test]
@@ -4083,7 +4066,7 @@ mod tests {
         let reply: Value =
             serde_json::from_str(&rt.block_on(app.handle(r#"{"id":1,"cmd":"status"}"#))).unwrap();
         assert_eq!(reply["reply"], 1);
-        assert_eq!(reply["result"]["state"], "needsLicense");
+        assert_eq!(reply["result"]["state"], "needsLink");
 
         let reply: Value =
             serde_json::from_str(&rt.block_on(app.handle(r#"{"id":2,"cmd":"createIdentity"}"#)))

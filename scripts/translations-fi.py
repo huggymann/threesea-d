@@ -1529,6 +1529,18 @@ FI = {
     "threesea-la-link-emoji-mismatch":
         ("The emojis don't match. Close Threema for Desktop, open it again and scan its new code.",
          "Emojit eivät täsmää. Sulje Threema Desktop, avaa se uudelleen ja skannaa sen uusi koodi."),
+    "threesea-he-link-setup":
+        ("Link to your Threema app",
+         "Yhdistä Threema-sovellukseesi"),
+    "threesea-la-link-setup-intro":
+        ("Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
+         "Threesea D toimii jo käyttämäsi Threema-sovelluksen rinnalla samalla ID:llä ja samoilla keskusteluilla, kuten Threema Desktop. Avaa siinä sovelluksessa Asetukset → Yhdistetyt laitteet, napauta Yhdistä laite ja skannaa tämä koodi."),
+    "threesea-la-link-setup-verify":
+        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.",
+         "Tarkista, että Threema-sovelluksesi näyttää nämä emojit, ja vahvista ne siellä. Pidä Threesea D auki, kunnes keskustelusi ovat täällä."),
+    "threesea-bt-link-setup-again":
+        ("Try again",
+         "Yritä uudelleen"),
     "threesea-he-link-device":
         ("Link device",
          "Yhdistä laite"),

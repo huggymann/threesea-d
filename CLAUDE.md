@@ -370,7 +370,7 @@ The phases below are harbour-threesea's and done; threesea-d's own plan is this 
   existing-device code in one process. *(done 2026-12-27 as the core's pieces:
   `rendezvous::JoinRequest`, `RendezvousLink::initiate`, `joining.rs`; the app's commands that
   run them in order, connect and send `Registered` come with D2's setup page)*
-- D2: setup is linking only (the QR code, the emojis, progress); off: license check, ID
+- D2 *(in progress)*: setup is linking only (the QR code, the emojis, progress); off: license check, ID
   creation, restore, Threema Safe, ID export, revocation password, linking the own e-mail or
   phone number, linking further devices, Threema Web, PFS settings, data backup; "Delete ID and
   data" becomes "Remove this device".

@@ -604,9 +604,7 @@ impl App {
         if self.identity_removed || self.network_offline {
             return None;
         }
-        if !self.license_valid().ok()? {
-            return None;
-        }
+        // threesea-d needs no license of its own: the main app's covers the ID (ADR 0042).
         let identity = self.store.identity().ok().flatten()?;
         let setup = ConnectionSetup {
             store: Rc::clone(&self.store),

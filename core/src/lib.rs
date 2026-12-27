@@ -16,6 +16,7 @@ mod app_command_tests;
 pub mod app_contacts;
 pub mod app_group_calls;
 pub mod app_groups;
+pub mod app_joining;
 pub mod app_media;
 pub mod app_messages;
 pub mod app_multidevice;

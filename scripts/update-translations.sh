@@ -11,6 +11,6 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 docker run --rm -e SFOS="$SFOS" -v "$ROOT:/src:ro" "harbour-threesea-sdk:$SFOS" sh -euc '
     W=$HOME/tr && mkdir -p $W && cp -a /src/qml /src/bridge /src/translations $W/ && cd $W
     sb2 -t SailfishOS-$SFOS-i486 lupdate -noobsolete -locations none qml bridge \
-      -ts translations/harbour-threesea-d.ts translations/harbour-threesea-de.ts \
+      -ts translations/harbour-threesea-d.ts translations/harbour-threesea-d-de.ts \
       translations/harbour-threesea-d-fr.ts translations/harbour-threesea-d-fi.ts >&2
     tar cf - translations' 2> >(grep -v "bus connection" >&2) | tar xf - -C "$ROOT"

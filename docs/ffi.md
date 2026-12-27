@@ -87,7 +87,7 @@ Group call events (Full, ADR 0012): `groupCall {conversation, call}`, `groupCall
 
 | `cmd` | Args | Result |
 |---|---|---|
-| `status` | – | `{state: needsLicense\|needsIdentity\|ready, identity}` |
+| `status` | – | `{state: needsLink\|ready, identity}`: threesea-d has no license and no ID of its own, `needsLink` until it is linked (ADR 0042) |
 | `checkLicense` | `licenseKey` | `{updateMessage}`; stores the key on success |
 | `spamPotential` | `identity` | `{potential}`: this chat (contact or group) offers a spam report |
 | `dismissSpam` | `identity` | `{}`; this chat offers no report any more |
@@ -280,6 +280,10 @@ stays `null` in the callback; a reply without one (an error) gives an empty obje
 | `qrKind` | `text` | `{kind: "contact" \| "web" \| "device" \| "link" \| "idBackup" \| "unknown"}` for the scanner, no network; `error`: the error kind to show instead when the code can't be used (`qrInvalid`, `qrExpired`, `webVersion`, `webDisabled`, `webAlreadyPaired`, `linkVersion`); `identity` for contact codes and links; for `web` `host` and `confirmHost` (the server must be allowed: `webPair` with `allowHost`) |
 | `startLinking` | `code` (Threema for Desktop's QR code), `pin` | `{choices: [[emoji ×3] ×3], correct}` for the emoji check (ADR 0011) |
 | `confirmLinking` / `cancelLinking` | – | the linked devices once the new device registered (`devices` may be empty if the connection dropped right after) / `{}`. Errors of `confirmLinking`: `linkFailed` before the ID left this device (a device group made just for this is left again); `linkRemoved` after it, with the group removed again through the mediator; `linkUncertain` after it, when the new device may be linked: multi-device stays on and Linked devices shows the truth. Can take up to about 11 minutes in the worst case; the core answers nothing else meanwhile |
+| `joinStart` | – | threesea-d's setup (ADR 0042, `app_joining.rs`): a new "request to join" code for the main app to scan, `{text, size, bits}` as `myQrCode`; error `identityExists` once linked |
+| `joinWait` | – | until the main app scanned the code: `{emojis: [3]}`, the same the main app shows. No time limit; `joinCancel` ends it (`linkFailed`) |
+| `joinReceive` | – | until the user confirmed the emojis on the main app and its data arrived: `{identity}`; the state is `ready` then, the connection starts through the mediator and `NdToEd.Registered` goes back once connected. Errors: `linkFailed` (network, the main app, data it can't use, cancelled), `identityExists` |
+| `joinCancel` | – | `{}`: ends whichever join step waits |
 | `groupCallRefresh` | `conversation` | `{}`; the state comes as the `groupCall` event (ADR 0012) |
 | `groupCallJoin` | `conversation`, `fingerprint` (hex SHA-256 of our DTLS certificate), `create` | `{offer, candidates, participantId}` for the media engine |
 | `groupCallChannel` | `data` (base64, from the SFU's data channel) | `{}`; answers go out as `groupCallChannelSend` events |

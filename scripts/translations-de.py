@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-# German texts for translations/harbour-threesea-de.ts. Fills in what this table knows, keeps
+# German texts for translations/harbour-threesea-d-de.ts. Fills in what this table knows, keeps
 # everything else as it is, so lupdate's new entries can be added here. Run after
 # scripts/update-translations.sh, as the last step (it writes the file in the repository's layout).
 # Style: Sailfish OS German ("du", ß), Threema's terms (Threema-ID, Lesebestätigungen, Umfrage,
@@ -1532,6 +1532,18 @@ DE = {
     "threesea-la-link-emoji-mismatch":
         ("The emojis don't match. Close Threema for Desktop, open it again and scan its new code.",
          "Die Emojis stimmen nicht überein. Schließe Threema für Desktop, öffne es erneut und scanne den neuen Code."),
+    "threesea-he-link-setup":
+        ("Link to your Threema app",
+         "Mit deiner Threema-App verknüpfen"),
+    "threesea-la-link-setup-intro":
+        ("Threesea D works beside the Threema app you already use, with the same ID and chats, like Threema for Desktop. In that app, open Settings → Linked devices, tap Link device and scan this code.",
+         "Threesea D läuft neben der Threema-App, die du schon nutzt, mit derselben ID und denselben Chats, wie Threema für Desktop. Öffne in dieser App Einstellungen → Verknüpfte Geräte, tippe auf „Gerät verknüpfen“ und scanne diesen Code."),
+    "threesea-la-link-setup-verify":
+        ("Check that your Threema app shows these emojis and confirm them there. Keep Threesea D open until your chats are here.",
+         "Prüfe, ob deine Threema-App diese Emojis zeigt, und bestätige sie dort. Lass Threesea D geöffnet, bis deine Chats da sind."),
+    "threesea-bt-link-setup-again":
+        ("Try again",
+         "Noch einmal versuchen"),
     "threesea-he-link-device":
         ("Link device",
          "Gerät verknüpfen"),
@@ -3991,7 +4003,7 @@ def fill(path, table, plurals_only=False):
     return missing, stale
 
 
-missing, stale = fill("translations/harbour-threesea-de.ts", DE)
+missing, stale = fill("translations/harbour-threesea-d-de.ts", DE)
 _, stale_en = fill("translations/harbour-threesea-d.ts", EN_PLURALS, plurals_only=True)
 for key in stale + stale_en:
     print(f"English changed, translate again: {key}", file=sys.stderr)

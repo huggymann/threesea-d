@@ -677,8 +677,8 @@ ApplicationWindow {
         }
         var page
         switch (state) {
-        case "needsLicense": page = Qt.resolvedUrl("pages/LicensePage.qml"); break
-        case "needsIdentity": page = Qt.resolvedUrl("pages/IdentitySetupPage.qml"); break
+        // threesea-d: set up by linking only (ADR 0042).
+        case "needsLink": page = Qt.resolvedUrl("pages/LinkSetupPage.qml"); break
         case "ready": page = Qt.resolvedUrl("pages/ConversationsPage.qml"); break
         case "locked": page = Qt.resolvedUrl("pages/UnlockPage.qml"); break
         case "removing": page = Qt.resolvedUrl("pages/StartupPage.qml"); break

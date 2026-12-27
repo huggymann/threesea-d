@@ -184,6 +184,6 @@ DISTFILES += bridge/callwindow.cpp bridge/callwindow.h bridge/callengine.cpp bri
 DISTFILES += systemd/harbour-threesea-d.service
 
 TRANSLATIONS += translations/harbour-threesea-d.ts \
-    translations/harbour-threesea-de.ts \
+    translations/harbour-threesea-d-de.ts \
     translations/harbour-threesea-d-fr.ts \
     translations/harbour-threesea-d-fi.ts

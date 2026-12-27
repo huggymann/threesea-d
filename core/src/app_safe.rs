@@ -1273,7 +1273,6 @@ impl Shared {
         if self.refresh_contacts(false).await.unwrap_or(false) {
             round.events.push("contactsChanged");
         }
-        self.check_device_group();
         if let Err(error) = self.publish_feature_mask().await {
             tracing::warn!(kind = error.kind(), "publishing the feature mask failed");
         }
@@ -1309,7 +1308,6 @@ impl App {
     /// Rate-limited so flapping connections don't hammer the servers. Whether the part that can
     /// wait for the network ([`Shared::on_connected_away`]) is to run now.
     pub(crate) fn on_connected_here(&mut self) -> bool {
-        self.check_device_group();
         self.retry_failed_transfers();
         let now = tokio::time::Instant::now();
         if self

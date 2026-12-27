@@ -9,8 +9,15 @@
   that came along stored from their data, others fetched from the blob mirror later), random
   device ids with the slot expected `NEW`, the label "Threesea D (Sailfish OS)", and
   `NdToEd.Registered`. Tested in one process against our existing-device code (`join.rs`).
-- Next, D2: the setup page (QR code, emojis, progress) and the app's commands that run D1's
-  pieces in order; the main app's features off.
+- D2 in progress. Done: the setup page (`LinkSetupPage.qml`: QR code, emojis, progress) on
+  the state `needsLink`, which replaces the license and ID pages; the commands that run D1's
+  pieces in order (`joinStart`, `joinWait`, `joinReceive`, `joinCancel`; app_joining.rs),
+  `Registered` sent once connected through the mediator; no license needed to connect; a
+  device alone in its group no longer ends multi-device (it would turn into a main app; what
+  being dropped means is D3's). Open: the main app's features off in the UI and the core
+  (license, ID creation, restore, Safe, ID export, revocation password, linking e-mail and
+  phone, linking further devices, Threema Web, PFS settings, data backup), "Remove this
+  device".
 
 ## Phase 0 — Toolchain and skeleton (2026-10-21)
 

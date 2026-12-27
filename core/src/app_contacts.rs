@@ -282,7 +282,6 @@ impl App {
         self.turn_servers.take();
         self.sfu.take();
         self.pending_link.take();
-        self.last_group_check.set(None);
         self.last_import_attempt.set(None);
         self.apply_multi_device();
         contacts::LAST_NAME_FIRST.store(false, std::sync::atomic::Ordering::Relaxed);
