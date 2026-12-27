@@ -285,7 +285,10 @@ pub fn apply(store: &Store, media: &MediaStore, received: Received) -> Result<St
         )?;
     }
     if left_out > 0 {
-        tracing::warn!(count = left_out, "the join left out some of what it was sent");
+        tracing::warn!(
+            count = left_out,
+            "the join left out some of what it was sent"
+        );
     }
     step.commit()?;
 
