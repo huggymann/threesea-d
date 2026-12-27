@@ -1110,42 +1110,6 @@ QtObject {
                 check("text", page("chat").inputField.text, "hello")
             }, 0],
         ],
-        // The license refused under the lock: the lock stays over the license page, and a new key
-        // doesn't ask twice.
-        licenseRefused: [
-            [function() { ready(true) }, 100],
-            [function() { window.lockNow() }, 50],
-            [function() { backend.state = "needsLicense" }, 300],
-            [function() {
-                checkStack("license unlock")
-                check("locked", window.locked, true)
-                unlock()
-            }, 100],
-            [function() {
-                checkStack("license")
-                backend.state = "ready"
-            }, 800],
-            [function() {
-                checkStack("conversations")
-                check("not locked again", window.locked, false)
-            }, 0],
-        ],
-        // Started with the license refused: the stored key is behind the PIN too.
-        licenseRefusedAtStart: [
-            [function() {
-                backend.results["lockStatus"] = { lock: { appLock: true, graceSecs: 0, keyboard: false } }
-                backend.state = "needsLicense"
-            }, 300],
-            [function() {
-                checkStack("license unlock")
-                unlock()
-            }, 100],
-            [function() {
-                checkStack("license")
-                backend.state = "ready"
-            }, 800],
-            [function() { checkStack("conversations") }, 0],
-        ],
         // An import ending behind the lock: the result waits for the PIN.
         importBehindLock: [
             [function() { ready(true) }, 100],
@@ -1813,8 +1777,9 @@ QtObject {
                 check("removing", backend.state, "removing")
                 backend.state = "starting"
             }, 100],
-            [function() { backend.state = "needsLicense" }, 800],
-            [function() { checkStack("license") }, 0],
+            // threesea-d starts over by linking (ADR 0042).
+            [function() { backend.state = "needsLink" }, 800],
+            [function() { checkStack("linkSetup") }, 0],
         ],
         // Not where an update or free space brings the data back.
         startFreshOnlyForUnopenableData: [

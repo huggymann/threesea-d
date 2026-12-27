@@ -66,7 +66,7 @@ ApplicationWindow {
     onOverLockChanged: if (!overLock && Qt.application.state === Qt.ApplicationActive) cameBack()
     // The app is in view again: was it away for longer than the app lock's grace time?
     function cameBack() {
-        if ((backend.state !== "ready" && backend.state !== "needsLicense") || !lockInfo || !lockInfo.lock) return
+        if (backend.state !== "ready" || !lockInfo || !lockInfo.lock) return
         graceTimer.stop()
         var away = leftAt > 0 ? Date.now() - leftAt : 0
         leftAt = 0
@@ -281,7 +281,7 @@ ApplicationWindow {
 
     function showLock() {
         // Nothing to lock any more (the grace timer can outlive a failed start).
-        if (backend.state !== "ready" && backend.state !== "needsLicense") return
+        if (backend.state !== "ready") return
         locked = true
         settleStack()
         // Decoded chat pictures kept by "Keep pictures in memory" that no page shows any more.
@@ -421,9 +421,7 @@ ApplicationWindow {
                     && window.groupCallName.length > 0) {
                 window.refreshGroupCallName()
             }
-            // The license page shows the stored key: behind the lock like the rest.
-            if ((backend.state !== "ready" && backend.state !== "needsLicense")
-                    || !window.lockInfo || !window.lockInfo.lock) return
+            if (backend.state !== "ready" || !window.lockInfo || !window.lockInfo.lock) return
             var grace = window.lockInfo.lock.graceSecs * 1000
             if (Qt.application.state !== Qt.ApplicationActive) {
                 if (window.leftAt > 0) return
@@ -693,14 +691,14 @@ ApplicationWindow {
         var immediate = shownState === "starting" || locked
         shownState = state
         // Starting over: nothing left that a lock could protect here.
-        if (state !== "ready" && state !== "needsLicense") locked = false
+        if (state !== "ready") locked = false
         pageStack.replaceAbove(null, page, state === "locked" ? { database: true, cancellable: false } : {},
                                immediate ? PageStackAction.Immediate : PageStackAction.Animated)
         settleStack()
-        if (state === "ready" || state === "needsLicense") {
+        if (state === "ready") {
             // Opened with the passphrase just now: that was the unlock.
             refreshLock(!lockChecked && !backend.unlockedAtStart)
-            if (state === "ready") loadAppSettings()
+            loadAppSettings()
         }
         lockedNotification()
     }
@@ -1916,7 +1914,6 @@ ApplicationWindow {
 
     function openChatAsked(identity, messageId) {
         if (backend.state === "ready" && shownState === "ready" && !pageStack.busy) window.showChat(identity, "", messageId)
-        else if (backend.state === "needsLicense") window.activate()
         else {
             window.pendingChat = identity
             window.pendingMessage = messageId > 0 ? messageId : -1
@@ -2176,8 +2173,8 @@ ApplicationWindow {
     }
 
     function runNotificationActions() {
-        // Only these two states have an app lock (showLock); not known yet counts as locked.
-        if ((backend.state === "ready" || backend.state === "needsLicense") && (!lockChecked || lockActive())) {
+        // Only this state has an app lock (showLock); not known yet counts as locked.
+        if (backend.state === "ready" && (!lockChecked || lockActive())) {
             NotificationActions.repliesToKeep().forEach(window.keepWaitingReply)
             leaveAfterActions()
             return
